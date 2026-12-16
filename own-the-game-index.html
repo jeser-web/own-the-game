@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>OWN THE GAME</title>
+  <style>
+    :root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--red:#e32636;--muted:#a5a5a5;--white:#f5f5f5}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+    .wrap{max-width:900px;margin:auto;padding:28px 18px 60px}.brand{font-weight:900;letter-spacing:3px;font-size:13px;color:#ddd}
+    .brand span{color:var(--red)}h1{font-size:clamp(30px,7vw,52px);line-height:1;margin:18px 0 10px;font-weight:900}
+    h2{margin:0 0 8px;font-size:25px}p{color:var(--muted);line-height:1.55}.accent{color:var(--red)}
+    .panel{background:var(--panel);border:1px solid #2a2a2a;border-radius:16px;padding:22px;margin-top:22px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    label{display:block;font-size:13px;font-weight:700;color:#ddd;margin:0 0 7px}
+    input,select,textarea{width:100%;background:#0d0d0d;color:white;border:1px solid #393939;border-radius:9px;padding:13px;font-size:15px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--red)}.field{margin-bottom:15px}
+    .full{grid-column:1/-1}.btn{border:0;border-radius:10px;background:var(--red);color:white;padding:14px 19px;font-weight:800;font-size:14px;cursor:pointer}
+    .btn.secondary{background:#292929}.hint{font-size:12px;color:#888}.required{color:var(--red)}
+    .hidden{display:none!important}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .stat{background:var(--panel2);padding:16px;border-radius:12px}.stat b{font-size:24px;display:block}.stat small{color:var(--muted)}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .tag{font-size:11px;color:#ff7b85;border:1px solid #74303a;border-radius:20px;padding:6px 10px}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}.statgrid{grid-template-columns:1fr 1fr}.wrap{padding-top:22px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand">OWN <span>THE</span> GAME</div>
+
+    <section id="setup">
+      <div style="margin-top:34px"><span class="tag">PLAYER SETUP</span></div>
+      <h1>BOUW JOUW<br><span class="accent">SPELERSPROFIEL.</span></h1>
+      <p>Welkom bij OWN THE GAME. Vul eerst jouw eigen gegevens in. Daarna wordt jouw persoonlijke dashboard aangemaakt. Je kunt later alles aanpassen.</p>
+      <div class="panel">
+        <h2>Jouw profiel</h2>
+        <p>De velden met een <span class="required">*</span> zijn verplicht.</p>
+        <form id="profileForm">
+          <div class="grid">
+            <div class="field"><label for="name">Naam <span class="required">*</span></label><input id="name" name="name" placeholder="Jouw naam" required autocomplete="given-name"></div>
+            <div class="field"><label for="age">Leeftijd <span class="required">*</span></label><input id="age" name="age" type="number" min="8" max="60" placeholder="Bijv. 15" required></div>
+            <div class="field"><label for="position">Positie <span class="required">*</span></label><select id="position" name="position" required><option value="">Kies je positie</option><option>Keeper</option><option>Rechtsback</option><option>Linksback</option><option>Centrale verdediger</option><option>Controlerende middenvelder</option><option>Centrale middenvelder</option><option> aanvallende middenvelder</option><option>Rechtsbuiten</option><option>Linksbuiten</option><option>Spits</option><option>Allround</option></select></div>
+            <div class="field"><label for="foot">Beste voet <span class="required">*</span></label><select id="foot" name="foot" required><option value="">Kies je voorkeursvoet</option><option>Rechts</option><option>Links</option><option Beide</option></select></div>
+            <div class="field"><label for="club">Club</label><input id="club" name="club" placeholder="Bijv. jouw voetbalclub"></div>
+            <div class="field"><label for="team">Team</label><input id="team" name="team" placeholder="Bijv. JO15-2"></div>
+            <div class="field full"><label for="goal">Wat is jouw belangrijkste doel?</label><input id="goal" name="goal" placeholder="Bijv. sterker worden in 1-tegen-1"></div>
+            <div class="field full"><label for="focus">Waar wil je aan werken?</label><textarea id="focus" name="focus" rows="3" placeholder="Vertel waar je beter in wilt worden..."></textarea></div>
+          </div>
+          <button class="btn" type="submit">MAAK MIJN SPELERSPROFIEL →</button>
+          <p class="hint">Je gegevens worden op dit apparaat in deze browser opgeslagen. Er wordt geen account aangemaakt.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="topline" style="margin-top:32px"><span class="tag">JOUW DASHBOARD</span><button class="btn secondary" id="editBtn" type="button">Profiel aanpassen</button></div>
+      <h1>WELCOME,<br><span class="accent" id="welcomeName">PLAYER</span></h1>
+      <p>Jouw OWN THE GAME-profiel staat klaar. Houd je ontwikkeling bij en blijf werken aan je doelen.</p>
+      <div class="panel">
+        <div class="topline"><h2>Spelersprofiel</h2><span class="tag">PLAYER CARD</span></div>
+        <div class="statgrid">
+          <div class="stat"><b id="showPosition">—</b><small>Positie</small></div>
+          <div class="stat"><b id="showAge">—</b><small>Leeftijd</small></div>
+          <div class="stat"><b id="showFoot">—</b><small>Voorkeursvoet</small></div>
+        </div>
+        <p id="showClub"></p><p id="showGoal"></p><p id="showFocus"></p>
+      </div>
+      <div class="panel">
+        <h2>Jouw volgende stap</h2>
+        <p>Gebruik je doel als leidraad voor je trainingen. Werk stap voor stap, houd je voortgang bij en neem voldoende rust.</p>
+        <button class="btn" type="button" id="resetBtn">PROFIEL OPNIEUW INVULLEN</button>
+      </div>
+    </section>
+  </main>
+<script>
+(() => {
+  const KEY = "own_the_game_player_profile";
+  const setup = document.getElementById("setup");
+  const dashboard = document.getElementById("dashboard");
+  const form = document.getElementById("profileForm");
+
+  function showProfile(profile) {
+    setup.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    document.getElementById("welcomeName").textContent = profile.name.toUpperCase();
+    document.getElementById("showPosition").textContent = profile.position;
+    document.getElementById("showAge").textContent = profile.age;
+    document.getElementById("showFoot").textContent = profile.foot;
+    document.getElementById("showClub").textContent = [profile.club, profile.team].filter(Boolean).join(" • ") || "Voeg later je club en team toe.";
+    document.getElementById("showGoal").textContent = profile.goal ? "Doel: " + profile.goal : "Je hebt nog geen persoonlijk doel ingevuld.";
+    document.getElementById("showFocus").textContent = profile.focus ? "Focus: " + profile.focus : "";
+  }
+
+  // Toon altijd eerst het invulscherm bij een nieuwe installatie/browser.
+  // Een eerder opgeslagen profiel wordt alleen getoond als het op dit apparaat bestaat.
+  const saved = localStorage.getItem(KEY);
+  if (saved) {
+    try { showProfile(JSON.parse(saved)); } catch (_) { localStorage.removeItem(KEY); }
+  }
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const profile = Object.fromEntries(new FormData(form).entries());
+    localStorage.setItem(KEY, JSON.stringify(profile));
+    showProfile(profile);
+  });
+
+  document.getElementById("editBtn").addEventListener("click", () => {
+    const profile = JSON.parse(localStorage.getItem(KEY) || "{}");
+    for (const [key, value] of Object.entries(profile)) {
+      const field = form.elements.namedItem(key);
+      if (field) field.value = value;
+    }
+    dashboard.classList.add("hidden");
+    setup.classList.remove("hidden");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    localStorage.removeItem(KEY);
+    form.reset();
+    dashboard.classList.add("hidden");
+    setup.classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>
